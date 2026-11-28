@@ -1,0 +1,44 @@
+---
+import Icon from '@/components/Icon.astro';
+import { site } from '@/data/site';
+import { languageColor } from '@/lib/languages';
+import type { GithubStats } from '@/lib/github';
+
+interface Props {
+    stats: GithubStats | null;
+}
+
+const { stats } = Astro.props;
+const nf = new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 1 });
+---
+
+<aside>
+    {
+        stats?.featured.map((repo) => {
+            return (
+                <div class="project">
+                    <a href={repo.url} target="_blank">
+                        <div class="bold">
+                            {site.github}/{repo.name}
+                        </div>
+                        {repo.description && <div class="opaque">{repo.description}</div>}
+                        <div class="meta">
+                            <div>
+                                <Icon name="star" size="1em" />
+                                <span>{nf.format(repo.stars)}</span>
+                            </div>
+                            <div>
+                                <Icon name="fork" size="1em" />
+                                <span>{nf.format(repo.forks)}</span>
+                            </div>
+                            <div class="lang">
+                                <i class="color-dot" style={`background-color:${languageColor(repo.language)}`} />
+                                {repo.language ?? '—'}
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            );
+        })
+    }
+</aside>

@@ -1,0 +1,13 @@
+---
+import { site } from '@/data/site';
+---
+
+<nav class="friends">
+    {
+        site.friends.map((friend) => (
+            <a class="friend" href={friend.url} title={friend.title} target="_blank">
+                <img class="friend-image" src={friend.image} alt={friend.title} loading="lazy" decoding="async" />
+            </a>
+        ))
+    }
+</nav>

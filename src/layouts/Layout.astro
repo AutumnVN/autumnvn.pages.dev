@@ -1,0 +1,86 @@
+---
+import '@/styles/global.css';
+import { site } from '@/data/site';
+
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const avatar = `${site.url}/avatar.webp`;
+
+const embed = JSON.stringify({
+    component: {
+        type: 17,
+        accent_color: parseInt(site.themeColor.slice(1), 16),
+        components: [
+            {
+                type: 9,
+                components: [
+                    {
+                        type: 10,
+                        content: `## **[${site.title}](${canonical})**\n${site.description}`,
+                    },
+                ],
+                accessory: { type: 11, media: { url: avatar } },
+            },
+        ],
+    },
+});
+
+const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: site.name,
+    url: site.url,
+    image: `${site.url}/avatar.avif`,
+    sameAs: site.links.filter((link) => link.href.startsWith('http')).map((link) => link.href),
+};
+---
+
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>{site.title}</title>
+        <meta name="description" content={site.description} />
+        <meta name="theme-color" content={site.themeColor} />
+        <link rel="canonical" href={canonical} />
+
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content={site.name} />
+        <meta property="og:title" content={site.title} />
+        <meta property="og:description" content={site.description} />
+        <meta property="og:url" content={canonical} />
+        <meta property="og:image" content={avatar} />
+        <meta name="twitter:card" content="summary" />
+        <meta name="twitter:image" content={avatar} />
+
+        <link rel="icon" href="/favicon.ico" />
+        <link rel="preload" href="/font.woff2" as="font" type="font/woff2" crossorigin />
+        <link rel="preload" href="/avatar.avif" as="image" type="image/avif" />
+        <script is:inline>
+            document.documentElement.style.setProperty('--scroll', `${window.scrollY / window.innerHeight}`);
+        </script>
+        <script is:inline id="discord:component-embed" type="application/json" set:html={embed.replace(/</g, '\\u003c')} />
+        <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    </head>
+    <body
+        data-discord={site.discord.id}
+        data-timezone={site.timezone}
+    >
+        <div class="bg-wrap">
+            <div class="bg"></div>
+        </div>
+
+        <slot />
+
+        <footer>
+            <div class="footer-container">
+                <span>read if cute</span> •
+                <a href={`https://github.com/${site.github}/autumnvn.pages.dev`} target="_blank">source code</a>
+            </div>
+        </footer>
+
+        <script>
+            import '@/scripts/main.js';
+        </script>
+    </body>
+</html>

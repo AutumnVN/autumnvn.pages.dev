@@ -1,0 +1,56 @@
+---
+import { site } from '@/data/site';
+---
+
+<div class="widget discord-widget" style="--columns: 4; height: 172px;" data-discord-root>
+    <div class="discord">
+        <div class="content">
+            <div class="icon" style="--size: 100%;">
+                <svg width="40" height="40" viewBox="0 0 40 40">
+                    <defs>
+                        <mask id="mask-avatar" maskContentUnits="objectBoundingBox" viewBox="0 0 1 1">
+                            <rect fill="white" x="0" y="0" width="100%" height="100%"></rect>
+                            <circle fill="black" cx="0.855" cy="0.855" r="0.2"></circle>
+                        </mask>
+                    </defs>
+                    <foreignObject width="40" height="40" mask="url(#mask-avatar)">
+                        <div class="avatar" data-discord="avatar"></div>
+                    </foreignObject>
+                </svg>
+                <div class="color-dot" data-discord="dot"></div>
+            </div>
+            <div class="meta">
+                <div class="display-name bold overflow" data-discord="name">{site.discord.handle}</div>
+                <div class="opaque overflow">
+                    <span class="status" data-discord="status"></span> <span class="activity bold" data-discord="activity"></span>
+                </div>
+            </div>
+        </div>
+        <div class="rpc" data-discord="rpc">
+            <div class="image-container">
+                <svg width="72" height="72" viewBox="0 0 72 72">
+                    <defs>
+                        <mask id="mask-large-image" maskContentUnits="objectBoundingBox" viewBox="0 0 1 1">
+                            <rect fill="white" x="0" y="0" width="100%" height="100%"></rect>
+                            <circle fill="black" cx="0.86" cy="0.86" r="0.25"></circle>
+                        </mask>
+                    </defs>
+                    <foreignObject width="72" height="72" data-discord="large-object">
+                        <div class="large-image" data-discord="art"></div>
+                    </foreignObject>
+                </svg>
+                <div class="small-image" data-discord="small"></div>
+            </div>
+            <div class="meta opaque">
+                <div class="details overflow" data-discord="details"></div>
+                <div class="state overflow" data-discord="state"></div>
+                <div class="timestamp overflow" data-discord="timestamp"></div>
+                <div class="timebar-container" data-discord="timebar">
+                    <div class="current-time" data-discord="current"></div>
+                    <div class="timebar-background"><div class="timebar-progress" data-discord="fill"></div></div>
+                    <div class="total-time" data-discord="total"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

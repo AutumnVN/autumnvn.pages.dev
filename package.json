@@ -1,0 +1,18 @@
+{
+    "name": "autumnvn.pages.dev",
+    "type": "module",
+    "version": "1.0.0",
+    "private": true,
+    "packageManager": "pnpm@11.3.0",
+    "scripts": {
+        "dev": "astro dev",
+        "build": "astro build",
+        "preview": "astro build && wrangler dev",
+        "astro": "astro"
+    },
+    "dependencies": {
+        "@astrojs/cloudflare": "^12.6.13",
+        "astro": "^5.18.1",
+        "wrangler": "^3.114.17"
+    }
+}

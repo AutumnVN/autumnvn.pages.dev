@@ -1,0 +1,39 @@
+---
+import AnilistWidget from '@/components/AnilistWidget.astro';
+import ClockWidget from '@/components/ClockWidget.astro';
+import CountWidget from '@/components/CountWidget.astro';
+import DiscordWidget from '@/components/DiscordWidget.astro';
+import Friends from '@/components/Friends.astro';
+import GithubStatsWidget from '@/components/GithubStatsWidget.astro';
+import Hero from '@/components/Hero.astro';
+import ProjectsWidget from '@/components/ProjectsWidget.astro';
+import ImageWidget from '@/components/ImageWidget.astro';
+import { site } from '@/data/site';
+import { getGithub } from '@/lib/github';
+import Layout from '@/layouts/Layout.astro';
+
+export const prerender = false;
+
+const stats = await getGithub(site.github, site.projects, Astro.locals.runtime?.env?.GITHUB_TOKEN);
+---
+
+<Layout>
+    <Hero />
+
+    <div class="main-container">
+        <div class="main-column">
+            <main id="content">
+                <GithubStatsWidget stats={stats} />
+                <DiscordWidget />
+                <AnilistWidget />
+                <ClockWidget />
+                <ImageWidget />
+                <CountWidget />
+            </main>
+
+            <Friends />
+        </div>
+
+        <ProjectsWidget stats={stats} />
+    </div>
+</Layout>

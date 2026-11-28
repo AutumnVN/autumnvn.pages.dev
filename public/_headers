@@ -1,0 +1,13 @@
+/*
+  Link: </font.woff2>; rel=preload; as=font; type=font/woff2; crossorigin
+  Link: <https://api.lanyard.rest>; rel=preconnect; crossorigin
+  Link: <https://raw.githubusercontent.com>; rel=preconnect; crossorigin
+
+/*.avif
+  Cache-Control: public, max-age=604800, s-maxage=604800, stale-while-revalidate=604800
+/*.woff2
+  Cache-Control: public, max-age=604800, s-maxage=604800, stale-while-revalidate=604800
+/*.css
+  Cache-Control: public, max-age=604800, s-maxage=604800, stale-while-revalidate=604800
+/*.js
+  Cache-Control: public, max-age=604800, s-maxage=604800, stale-while-revalidate=604800

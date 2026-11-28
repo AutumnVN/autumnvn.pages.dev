@@ -1,0 +1,51 @@
+const LANGUAGE_COLORS: Record<string, string> = {
+    Astro: '#ff5a03',
+    Rust: '#dea584',
+    'C#': '#178600',
+    TypeScript: '#3178c6',
+    JavaScript: '#f1e05a',
+    HTML: '#e34c26',
+    CSS: '#563d7c',
+    SCSS: '#c6538c',
+    Java: '#b07219',
+    Kotlin: '#a97bff',
+    Python: '#3572a5',
+    Go: '#00add8',
+    'C++': '#f34b7d',
+    C: '#555555',
+    'Objective-C': '#438eff',
+    Swift: '#f05138',
+    Dart: '#00b4ab',
+    PHP: '#4f5d95',
+    Ruby: '#701516',
+    Lua: '#000080',
+    Zig: '#ec915c',
+    Nix: '#7e7eff',
+    Shell: '#89e051',
+    PowerShell: '#012456',
+    Batchfile: '#c1f12e',
+    Dockerfile: '#384d54',
+    Makefile: '#427819',
+    Vue: '#41b883',
+    Svelte: '#ff3e00',
+    MDX: '#fcb32c',
+    'Jupyter Notebook': '#da5b0b',
+    WebAssembly: '#04133b',
+    Assembly: '#6e4c13',
+    Scala: '#c22d40',
+    Elixir: '#6e4a7e',
+    Haskell: '#5e5086',
+    Clojure: '#db5855',
+    Julia: '#a270ba',
+    R: '#198ce7',
+    Perl: '#0298c3',
+    TeX: '#3d6117',
+    'Emacs Lisp': '#c065db',
+};
+
+const UNKNOWN_COLOR = '#8b949e';
+
+export function languageColor(language: string | null): string {
+    if (!language) return UNKNOWN_COLOR;
+    return LANGUAGE_COLORS[language] ?? UNKNOWN_COLOR;
+}
