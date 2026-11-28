@@ -1,9 +1,8 @@
-const SOCKET_URL = 'wss://api.lanyard.rest/socket';
-const DISCORD_CDN = 'https://cdn.discordapp.com';
-const DISCORD_API = 'https://discord.com/api/v10';
+import { ACTIVITY_TYPE, STATUS_COLOR, activityAssetUrl, avatarUrl, displayName, formatTimestamp } from '@/lib/discord';
 
-const ACTIVITY_TYPE = ['Playing', 'Streaming to', 'Listening to', 'Watching', 'Custom status', 'Competing in'];
-const STATUS_COLOR = { online: '#4b8', idle: '#fa1', dnd: '#f44', offline: '#778' };
+const SOCKET_URL = 'wss://api.lanyard.rest/socket';
+const DISCORD_API = 'https://discord.com/api/v10';
+const DISCORD_CDN = 'https://cdn.discordapp.com';
 
 export function initDiscord() {
     const root = document.querySelector('[data-discord-root]');
@@ -37,52 +36,29 @@ export function initDiscord() {
         cache.set(key, value);
     };
 
-    const padZero = (n) => `${n}`.padStart(2, '0');
-
-    let timestamp = 'undefined undefined';
+    let timestamps;
     let timer;
 
-    const setRpcTimestamp = (value = 'undefined undefined') => {
-        timestamp = value;
+    const setRpcTimestamp = (value) => {
+        timestamps = value;
         clearInterval(timer);
 
-        if (value === 'undefined undefined') {
+        const formatted = formatTimestamp(timestamps, Date.now());
+
+        if (!formatted) {
             update('timestamp', 'textContent', '');
             update('timebar', 'style', 'display: none');
             return;
         }
 
         const render = () => {
-            const now = Date.now();
-            const [start, end] = timestamp.split(' ').map((part) => (part === 'undefined' ? undefined : +part));
+            const { timestamp, current, total, progress, timebar } = formatTimestamp(timestamps, Date.now());
 
-            if (start === undefined || end === undefined) {
-                const point = start ?? end;
-                const diff = Math.abs(point - now);
-                const hour = Math.floor(diff / 1000 / 60 / 60);
-                const minute = Math.floor(diff / 1000 / 60) % 60;
-                const second = Math.floor(diff / 1000) % 60;
-
-                update('timestamp', 'textContent', `${hour ? `${padZero(hour)}:` : ''}${padZero(minute)}:${padZero(second)} ${point > now ? 'left' : 'elapsed'}`);
-                update('timebar', 'style', 'display: none');
-                return;
-            }
-
-            const total = end - start;
-            const current = now < end ? now - start : total;
-            const progress = (current / total) * 100;
-            const currentHour = Math.floor(current / 1000 / 60 / 60);
-            const currentMinute = Math.floor(current / 1000 / 60) % 60;
-            const currentSecond = Math.floor(current / 1000) % 60;
-            const totalHour = Math.floor(total / 1000 / 60 / 60);
-            const totalMinute = Math.floor(total / 1000 / 60) % 60;
-            const totalSecond = Math.floor(total / 1000) % 60;
-
-            update('timestamp', 'textContent', '');
-            update('current', 'textContent', `${currentHour ? `${padZero(currentHour)}:` : ''}${padZero(currentMinute)}:${padZero(currentSecond)}`);
-            update('total', 'textContent', `${totalHour ? `${padZero(totalHour)}:` : ''}${padZero(totalMinute)}:${padZero(totalSecond)}`);
-            update('fill', 'style', `width: ${Math.max(0, Math.min(100, progress))}%`);
-            update('timebar', 'style', 'display: flex');
+            update('timestamp', 'textContent', timestamp);
+            update('current', 'textContent', current);
+            update('total', 'textContent', total);
+            update('fill', 'style', `width: ${progress}%`);
+            update('timebar', 'style', `display: ${timebar ? 'flex' : 'none'}`);
         };
 
         render();
@@ -90,12 +66,8 @@ export function initDiscord() {
     };
 
     const render = ({ discord_user, discord_status, activities }) => {
-        const avatar = discord_user.avatar
-            ? `${DISCORD_CDN}/avatars/${discord_user.id}/${discord_user.avatar}.webp?size=80`
-            : `${DISCORD_CDN}/embed/avatars/${(BigInt(discord_user.id) >> 22n) % 6n}.png`;
-
-        update('avatar', 'style', `background-image: url(${avatar})`);
-        update('name', 'textContent', discord_user.global_name ?? discord_user.username);
+        update('avatar', 'style', `background-image: url(${avatarUrl(discord_user)})`);
+        update('name', 'textContent', displayName(discord_user));
         update('dot', 'style', `background-color: ${STATUS_COLOR[discord_status]}`);
 
         const activity = activities.find((entry) => entry.type !== 4);
@@ -116,7 +88,6 @@ export function initDiscord() {
         activeApplication = activity.application_id ?? '';
 
         for (const size of ['large', 'small']) {
-            const px = size === 'large' ? 160 : 60;
             const asset = activity.assets?.[`${size}_image`];
             const target = size === 'large' ? 'art' : 'small';
 
@@ -128,12 +99,12 @@ export function initDiscord() {
                     const icon = appIcons.get(applicationId);
 
                     if (icon) {
-                        update(target, 'style', `background-image: url(${DISCORD_CDN}/app-icons/${applicationId}/${icon}.png?size=${px})`);
+                        update(target, 'style', `background-image: url(${DISCORD_CDN}/app-icons/${applicationId}/${icon}.png?size=160)`);
                     } else if (icon === undefined) {
                         loadAppIcon(applicationId)
                             .then((hash) => {
                                 if (hash && activeApplication === applicationId) {
-                                    update(target, 'style', `background-image: url(${DISCORD_CDN}/app-icons/${applicationId}/${hash}.png?size=${px})`);
+                                    update(target, 'style', `background-image: url(${DISCORD_CDN}/app-icons/${applicationId}/${hash}.png?size=160)`);
                                 }
                             })
                             .catch((error) => console.error(`Discord app icon unavailable: ${error instanceof Error ? error.message : error}`));
@@ -144,12 +115,7 @@ export function initDiscord() {
                 continue;
             }
 
-            let url;
-            if (asset.startsWith('mp:')) url = `https://media.discordapp.net/${asset.slice(3)}?width=${px}&height=${px}`;
-            else if (asset.startsWith('spotify:')) url = `https://i.scdn.co/image/${asset.slice(8)}`;
-            else url = `${DISCORD_CDN}/app-assets/${activity.application_id}/${asset}.png?size=${px}`;
-
-            update(target, 'style', `background-image: url(${url})`);
+            update(target, 'style', `background-image: url(${activityAssetUrl(activity, size)})`);
             if (size === 'small') update('large-object', 'mask', 'url(#mask-large-image)');
         }
 
@@ -158,7 +124,7 @@ export function initDiscord() {
         update('details', 'textContent', activity.details ?? '');
         update('state', 'textContent', activity.state ?? '');
 
-        setRpcTimestamp(`${activity.timestamps?.start} ${activity.timestamps?.end}`);
+        setRpcTimestamp(activity.timestamps);
     };
 
     let socket;

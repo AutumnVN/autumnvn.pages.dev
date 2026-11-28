@@ -21,7 +21,6 @@ export const site = {
     github: 'AutumnVN',
     discord: {
         id: '393694671383166998',
-        handle: 'autumnvn',
     },
     anilist: {
         id: '6851565',
