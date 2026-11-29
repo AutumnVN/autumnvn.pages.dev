@@ -2,7 +2,7 @@
 import { site } from '@/data/site';
 ---
 
-<div class="widget clock-widget" style="--columns: 4;" data-clock-root>
+<div class="widget clock-widget" style="--columns: 4" data-clock-root>
     <div class="clock">
         <div class="face">
             <svg viewBox="0 0 500 500">
@@ -19,9 +19,7 @@ import { site } from '@/data/site';
                 <span class="date bold" data-clock="date"></span>
                 <span>{site.timezoneLabel}</span>
             </time>
-            <time class="time-container">
-                <span class="hour" data-clock="hour"></span><span>:</span><span class="minute" data-clock="minute"></span><span>:</span><span class="second" data-clock="second"></span>
-            </time>
+            <time class="time-container"> <span class="hour" data-clock="hour"></span><span>:</span><span class="minute" data-clock="minute"></span><span>:</span><span class="second" data-clock="second"></span> </time>
             <div class="timezone">
                 <span class="timezone-diff" data-clock="diff"></span>
                 <time class="utc-offset" data-clock="offset"></time>

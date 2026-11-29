@@ -9,10 +9,10 @@ const smallImage = activity ? activityAssetUrl(activity, 'small') : '';
 const timestamp = activity ? formatTimestamp(activity.timestamps, Date.now()) : null;
 ---
 
-<div class="widget discord-widget" style="--columns: 4; height: 172px;" data-discord-root>
+<div class="widget discord-widget" style="--columns: 4; height: 172px" data-discord-root>
     <div class="discord">
         <div class="content">
-            <div class="icon" style="--size: 100%;">
+            <div class="icon" style="--size: 100%">
                 <svg width="40" height="40" viewBox="0 0 40 40">
                     <defs>
                         <mask id="mask-avatar" maskContentUnits="objectBoundingBox" viewBox="0 0 1 1">
@@ -28,9 +28,7 @@ const timestamp = activity ? formatTimestamp(activity.timestamps, Date.now()) : 
             </div>
             <div class="meta">
                 <div class="display-name bold overflow" data-discord="name">{displayName(discord_user)}</div>
-                <div class="opaque overflow">
-                    <span class="status" data-discord="status">{activity ? ACTIVITY_TYPE[activity.type] : discord_status}</span> <span class="activity bold" data-discord="activity">{activity?.name ?? ''}</span>
-                </div>
+                <div class="opaque overflow"><span class="status" data-discord="status">{activity ? ACTIVITY_TYPE[activity.type] : discord_status}</span> <span class="activity bold" data-discord="activity">{activity?.name ?? ''}</span></div>
             </div>
         </div>
         <div class="rpc" data-discord="rpc">

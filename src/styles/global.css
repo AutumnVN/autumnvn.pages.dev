@@ -12,11 +12,11 @@
     --gap: 40px;
     --accent: #66ff99;
     --accent-ink: #0a7f45;
+    color-scheme: light;
 
     font-weight: 500;
     line-height: 1.4;
     font-family: Inter, system-ui, sans-serif;
-    color-scheme: light;
     -webkit-text-size-adjust: 100%;
 }
 
@@ -67,12 +67,12 @@ a {
 }
 
 button {
+    cursor: pointer;
     border: 0;
     background: none;
     padding: 0;
     color: inherit;
     font: inherit;
-    cursor: pointer;
 }
 
 :focus-visible {
@@ -80,8 +80,8 @@ button {
     outline-offset: 3px;
 }
 
-.widget > a:focus-visible,
-.project > a:focus-visible {
+.widget>a:focus-visible,
+.project>a:focus-visible {
     outline: none;
 }
 
@@ -97,18 +97,18 @@ button {
 
 .bg-wrap {
     position: fixed;
-    inset: 0;
     z-index: -1;
+    inset: 0;
     overflow: hidden;
 }
 
 .bg {
     --multiplier: clamp(0, calc(-5 * var(--scroll, 0) + 1.5), 1);
     position: absolute;
-    inset: -30px;
     transform: translate(calc(var(--tx, 0) * var(--multiplier, 1)), calc(var(--ty, 0) * var(--multiplier, 1)));
-    background: #222 var(--background) center / cover no-repeat;
     filter: blur(clamp(0px, calc(50px * var(--scroll, 0) - 5px), 10px)) brightness(clamp(0.7, calc(-0.5 * var(--scroll, 0) + 0.85), 0.8));
+    inset: -30px;
+    background: #222 var(--background) center / cover no-repeat;
 }
 
 @media (width < 880px) {
@@ -128,12 +128,12 @@ button {
 
 .avatar {
     flex: none;
+    animation: avatar 1s ease-in-out 0.2s both;
     border-radius: 50%;
     width: clamp(120px, 26vmin, 200px);
     height: clamp(120px, 26vmin, 200px);
     object-fit: cover;
     pointer-events: none;
-    animation: avatar 1s ease-in-out 0.2s both;
 }
 
 .hero-copy {
@@ -158,14 +158,14 @@ button {
 }
 
 .bio {
-    max-width: 46ch;
+    opacity: 0.8;
     margin: 0;
+    max-width: 46ch;
     color: #fff;
     font-weight: normal;
     font-size: clamp(18px, 3vmin, 25px);
-    text-wrap: balance;
     text-shadow: 0 1px 12px rgb(0 0 0 / 0.35);
-    opacity: 0.8;
+    text-wrap: balance;
     -webkit-mask: linear-gradient(to right, #fff 45%, transparent 55%) 0 0 / 220% 100% no-repeat;
     mask: linear-gradient(to right, #fff 45%, transparent 55%) 0 0 / 220% 100% no-repeat;
     animation: bio-reveal 2s ease-in-out 1.9s both;
@@ -182,15 +182,15 @@ button {
     display: inline-flex;
     align-items: center;
     gap: 8px;
+    backdrop-filter: blur(8px);
+    transition: background-color 0.2s, border-color 0.2s, color 0.2s;
     border: 1px solid rgb(255 255 255 / 0.3);
     border-radius: 999px;
     background: rgb(255 255 255 / 0.12);
     padding: 9px 16px;
     color: #fff;
-    font-size: 0.86rem;
     font-weight: 600;
-    backdrop-filter: blur(8px);
-    transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+    font-size: 0.86rem;
 }
 
 .pill:hover {
@@ -210,13 +210,13 @@ button {
 
 .arrow svg {
     opacity: 0.5;
+    transition: opacity 0.2s;
+    cursor: pointer;
     box-sizing: content-box;
     padding: 0 15px;
     width: 60px;
     height: 90px;
     color: #fff;
-    cursor: pointer;
-    transition: opacity 0.2s;
 }
 
 .arrow:hover svg {
@@ -273,8 +273,8 @@ main {
 
 .main-column {
     display: flex;
-    flex-direction: column;
     grid-column: span 8;
+    flex-direction: column;
     gap: 40px;
 }
 
@@ -299,8 +299,8 @@ main {
     transform: perspective(300px) translateZ(-10px);
 }
 
-.widget > a,
-.widget > .image-link {
+.widget>a,
+.widget>.image-link {
     display: flex;
     flex-direction: row;
     box-sizing: border-box;
@@ -310,12 +310,12 @@ main {
     color: #000;
 }
 
-.widget > .image-link {
+.widget>.image-link {
     box-sizing: border-box;
     padding: 0;
 }
 
-.widget > .image-link .image {
+.widget>.image-link .image {
     background: var(--bg) center / contain no-repeat;
     width: 100%;
     height: 100%;
@@ -386,8 +386,8 @@ main {
 .github {
     display: grid;
     grid-template-columns: auto max-content 1fr;
-    align-items: center;
     column-gap: 6px;
+    align-items: center;
     box-sizing: border-box;
     padding: 19px 24px;
     width: 100%;
@@ -634,7 +634,7 @@ main {
     white-space: nowrap;
 }
 
-.clock .minute ~ span {
+.clock .minute~span {
     color: #0006;
 }
 
@@ -667,10 +667,10 @@ aside {
 }
 
 .project {
+    transition: transform 0.2s linear, background-color 0.2s linear;
     border-radius: 16px;
     background: var(--widget);
     overflow: hidden;
-    transition: transform 0.2s linear, background-color 0.2s linear;
 }
 
 .project:hover {
@@ -681,7 +681,7 @@ aside {
     transform: perspective(300px) translateZ(-10px);
 }
 
-.project > a {
+.project>a {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -697,8 +697,8 @@ aside {
     max-width: 100%;
     overflow: hidden;
     color: var(--accent-ink);
-    font-size: 1.1em;
     font-weight: 700;
+    font-size: 1.1em;
     text-overflow: ellipsis;
     white-space: nowrap;
 }
@@ -719,7 +719,7 @@ aside {
     color: #000b;
 }
 
-.project .meta > div {
+.project .meta>div {
     display: flex;
     flex-direction: row;
     align-items: center;
@@ -746,9 +746,9 @@ aside {
     --friends-gap: 40px;
     display: flex;
     flex-wrap: wrap;
-    margin-top: auto;
     justify-content: center;
     gap: var(--friends-gap);
+    margin-top: auto;
 }
 
 .friend {
@@ -757,12 +757,12 @@ aside {
 }
 
 .friend-image {
+    transition: filter 0.2s;
     border-radius: 50%;
     background: var(--widget);
-    width: 100%;
     aspect-ratio: 1;
+    width: 100%;
     object-fit: cover;
-    transition: filter 0.2s;
 }
 
 .friend:hover .friend-image {
@@ -936,8 +936,8 @@ footer a:hover {
     }
 
     .main-container {
-        max-width: 480px;
         gap: 20px;
+        max-width: 480px;
     }
 
     main {

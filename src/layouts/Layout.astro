@@ -1,6 +1,6 @@
 ---
-import '@/styles/global.css';
 import { site } from '@/data/site';
+import '@/styles/global.css';
 
 const canonical = new URL(Astro.url.pathname, site.url).href;
 const avatar = `${site.url}/avatar.webp`;
@@ -52,6 +52,7 @@ const jsonLd = {
         <meta property="og:image" content={avatar} />
         <meta name="twitter:card" content="summary" />
         <meta name="twitter:image" content={avatar} />
+        <meta name="google-site-verification" content="QnPzHT-3k8oi0acqMvSozJjSGyAgimpbAop5WpEQ_Oc" />
 
         <link rel="icon" href="/favicon.ico" />
         <link rel="preload" href="/font.woff2" as="font" type="font/woff2" crossorigin />
@@ -62,10 +63,7 @@ const jsonLd = {
         <script is:inline id="discord:component-embed" type="application/json" set:html={embed.replace(/</g, '\\u003c')} />
         <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
     </head>
-    <body
-        data-discord={site.discord.id}
-        data-timezone={site.timezone}
-    >
+    <body data-discord={site.discord.id} data-timezone={site.timezone}>
         <div class="bg-wrap">
             <div class="bg"></div>
         </div>

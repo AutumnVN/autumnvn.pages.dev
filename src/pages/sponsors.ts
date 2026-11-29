@@ -21,16 +21,16 @@ interface Sponsorship {
 type SponsorshipEvent =
     | { action?: undefined }
     | {
-          action: 'created' | 'cancelled' | 'pending_cancellation';
-          sponsorship: Sponsorship;
-          effective_date: string;
-      }
+        action: 'created' | 'cancelled' | 'pending_cancellation';
+        sponsorship: Sponsorship;
+        effective_date: string;
+    }
     | {
-          action: 'tier_changed' | 'pending_tier_change';
-          sponsorship: Sponsorship;
-          effective_date: string;
-          changes: { tier: { from: Tier } };
-      };
+        action: 'tier_changed' | 'pending_tier_change';
+        sponsorship: Sponsorship;
+        effective_date: string;
+        changes: { tier: { from: Tier } };
+    };
 
 interface WebhookMessage {
     username: string;
