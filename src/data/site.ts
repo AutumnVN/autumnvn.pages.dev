@@ -63,17 +63,17 @@ export const site = {
         },
         {
             label: 'Facebook',
-            href: 'https://www.facebook.com/autumnvnchino',
+            href: 'https://www.facebook.com/autumnvnstella',
             icon: 'facebook',
         },
         {
             label: 'Twitter',
-            href: 'https://twitter.com/autumnvnchino',
+            href: 'https://twitter.com/autumnvnstella',
             icon: 'twitter',
         },
         {
             label: 'Email',
-            href: 'mailto:autumnvnchino@gmail.com',
+            href: 'mailto:autumnvnstella@gmail.com',
             icon: 'mail',
         },
     ] satisfies Link[],
