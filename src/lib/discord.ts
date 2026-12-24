@@ -1,6 +1,8 @@
 const API = 'https://api.lanyard.rest/v1';
 const CDN = 'https://cdn.discordapp.com';
 
+export const proxyImage = (url: string) => `https://wsrv.nl/?url=${encodeURIComponent(url)}&output=webp`;
+
 export type DiscordStatus = 'online' | 'idle' | 'dnd' | 'offline';
 
 export interface DiscordUser {
@@ -47,9 +49,11 @@ export async function getLanyard(userId: string): Promise<Lanyard> {
 }
 
 export const avatarUrl = (user: DiscordUser) =>
-    user.avatar
-        ? `${CDN}/avatars/${user.id}/${user.avatar}.webp?size=80`
-        : `${CDN}/embed/avatars/${(BigInt(user.id) >> 22n) % 6n}.png`;
+    proxyImage(
+        user.avatar
+            ? `${CDN}/avatars/${user.id}/${user.avatar}.webp?size=80`
+            : `${CDN}/embed/avatars/${(BigInt(user.id) >> 22n) % 6n}.png`,
+    );
 
 export const displayName = (user: DiscordUser) => user.global_name ?? user.username;
 
@@ -59,10 +63,10 @@ export const activityAssetUrl = (activity: DiscordActivity, size: 'large' | 'sma
 
     if (!asset) return '';
 
-    if (asset.startsWith('mp:')) return `https://media.discordapp.net/${asset.slice(3)}?width=${px}&height=${px}`;
-    if (asset.startsWith('spotify:')) return `https://i.scdn.co/image/${asset.slice(8)}`;
+    if (asset.startsWith('mp:')) return proxyImage(`https://media.discordapp.net/${asset.slice(3)}?width=${px}&height=${px}`);
+    if (asset.startsWith('spotify:')) return proxyImage(`https://i.scdn.co/image/${asset.slice(8)}`);
 
-    return `${CDN}/app-assets/${activity.application_id}/${asset}.png?size=${px}`;
+    return proxyImage(`${CDN}/app-assets/${activity.application_id}/${asset}.png?size=${px}`);
 };
 
 const padZero = (value: number) => `${value}`.padStart(2, '0');

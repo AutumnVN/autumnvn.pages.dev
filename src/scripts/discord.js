@@ -1,4 +1,4 @@
-import { ACTIVITY_TYPE, STATUS_COLOR, activityAssetUrl, avatarUrl, displayName, formatTimestamp } from '@/lib/discord';
+import { ACTIVITY_TYPE, STATUS_COLOR, activityAssetUrl, avatarUrl, displayName, formatTimestamp, proxyImage } from '@/lib/discord';
 
 const SOCKET_URL = 'wss://api.lanyard.rest/socket';
 const DISCORD_API = 'https://discord.com/api/v10';
@@ -99,12 +99,12 @@ export function initDiscord() {
                     const icon = appIcons.get(applicationId);
 
                     if (icon) {
-                        update(target, 'style', `background-image: url(${DISCORD_CDN}/app-icons/${applicationId}/${icon}.png?size=160)`);
+                        update(target, 'style', `background-image: url(${proxyImage(`${DISCORD_CDN}/app-icons/${applicationId}/${icon}.png?size=160`)})`);
                     } else if (icon === undefined) {
                         loadAppIcon(applicationId)
                             .then((hash) => {
                                 if (hash && activeApplication === applicationId) {
-                                    update(target, 'style', `background-image: url(${DISCORD_CDN}/app-icons/${applicationId}/${hash}.png?size=160)`);
+                                    update(target, 'style', `background-image: url(${proxyImage(`${DISCORD_CDN}/app-icons/${applicationId}/${hash}.png?size=160`)})`);
                                 }
                             })
                             .catch((error) => console.error(`Discord app icon unavailable: ${error instanceof Error ? error.message : error}`));

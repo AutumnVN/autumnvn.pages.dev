@@ -1,5 +1,6 @@
 /*
   Link: </font.woff2>; rel=preload; as=font; type=font/woff2; crossorigin
+  Link: <https://wsrv.nl>; rel=preconnect; crossorigin
   Link: <https://api.lanyard.rest>; rel=preconnect; crossorigin
   Link: <https://raw.githubusercontent.com>; rel=preconnect; crossorigin
 /_astro/*
